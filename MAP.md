@@ -6,6 +6,7 @@
 
 ## Shared standards
 
+- [How can another project adopt, verify, and update a pinned revision?](docs/adoption.md)
 - [What belongs in an issue, a pull request, or a session?](docs/guidelines/development-standard.md#track-work-in-the-issue)
 - [When should we revisit scope or change acceptance criteria?](docs/guidelines/development-standard.md#shape-the-work-before-implementing-it)
 - [What does a check establish, and what remains unverified?](docs/guidelines/development-standard.md#show-what-the-evidence-supports)
