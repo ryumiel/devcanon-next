@@ -3,11 +3,14 @@ const titlePattern = /^(?:feat|fix|refactor|perf|style|test|docs|build|ops|chore
 const issue = /^(?:Closes|Refs) #[1-9]\d*$/;
 
 function hasText(line) {
+  if (/^\s*\[[^\]]+\]:\s*\S/.test(line)) return false;
   const text = line
+    .replace(/&(?:nbsp|ensp|emsp|thinsp|Tab|NewLine|ZeroWidthSpace|#\d+|#x[\da-f]+);/gi, ' ')
+    .replace(/\p{Cf}/gu, '')
     .replace(/`[^`]*`/g, '')
     .replace(/<[^<>]*>/g, '')
     .replace(/\]\([^()]*\)/g, ']')
-    .replace(/^\s*[-*+]\s+(?:\[[ xX]\]\s*)?/, '')
+    .replace(/^\s*(?:[-*+]|\d{1,9}[.)])(?:\s+|$)(?:\[[ xX]\]\s*)?/, '')
     .replace(/[*_~[\]]/g, '')
     .trim();
   return /[\p{L}\p{N}]/u.test(text) &&
@@ -37,7 +40,9 @@ function* visibleLines(body) {
         continue;
       }
     }
-    let rest = line;
+    // Mask same-line code spans before looking for HTML comment delimiters.
+    // The opening and closing runs must have the same number of backticks.
+    let rest = line.replace(/(?<!`)(`+)(?!`).*?(?<!`)\1(?!`)/g, '``');
     let visible = '';
     while (comment || rest.includes('<!--')) {
       if (!comment) {

@@ -69,6 +69,27 @@ test('empty sections, placeholders and examples cannot supply the missing explan
   }
 });
 
+test('list markers, blank entities and link definitions do not fill Why', () => {
+  for (const empty of [
+    '1. TODO', '1. ...', '12) [ ] TBD', '  2.\t**TODO**', '1.', '2) `example`',
+    '&nbsp;', '&#160; &#xA0;', '&ensp;&emsp;', '1.&nbsp;...', '\u00a0\u200b',
+    '[ref]: https://example.org', '  [ref]: <https://example.org> "Example"',
+  ]) {
+    const draft = body.replace(/## Why[^]*?## Changes/, `## Why\n${empty}\n## Changes`);
+    assert.deepEqual(validate({ title, body: draft }), ['Fill in ## Why.'], empty);
+  }
+});
+
+test('inline comment examples leave prose and later headings visible', () => {
+  for (const text of [
+    '1. The parser treated `<!--` as a comment.',
+    '2) A literal `` `<!--` `` hid the rest of the draft. <!-- actual comment -->',
+    '[Readers][ref] lost the next heading.\n\n[ref]: https://example.org',
+  ]) check({ body: body.replace(/## Why[^]*?## Changes/, `## Why\n${text}\n## Changes`) });
+  const draft = body.replace(/## Why[^]*?## Changes/, '## Why\n`<!--` <!-- hidden -->\n## Changes');
+  assert.deepEqual(validate({ title, body: draft }), ['Fill in ## Why.']);
+});
+
 test('only explicit local issue lines under Related Issues count', () => {
   check({ body: body.replace('Closes #1', 'Closes #12\nRefs #3') });
   for (const invalid of [
