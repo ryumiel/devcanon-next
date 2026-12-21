@@ -35,6 +35,9 @@ the schema that defines and enforces an interface or to the external
 specification that governs it. Choose a check that observes the outcome
 required by each criterion.
 
+Minimize unnecessary agent runs while waiting for asynchronous verification
+results.
+
 For each criterion, record how to repeat the check, what was observed, and
 what remains unverified. If an input was unavailable, identify the conclusion
 that remains open. Runtime completion alone does not establish acceptance.
