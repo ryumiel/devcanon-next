@@ -142,10 +142,12 @@ guidance before merging.
    two-row export preserves both rows in order. If someone proposes sorting
    them, return to the decision owner. Record any agreed change, the old and
    new criteria, rationale, and evidence of agreement in the issue.
-2. **Implement.** In OpenChamber, read the project's pinned standards and
-   fix the dropped final row. Note in the issue that verification comes next
-   and only the exporter may change because consumers rely on the existing
-   CSV contract. Link the PR to the issue when opened.
+2. **Implement.** Read the project's pinned standards and fix the dropped
+   final row. Update the issue status and link the PR when opened. When the
+   next contributor has access, an OpenChamber Lead can use the brief to
+   identify the next step (verify the fix) and the decisions log to explain
+   why only the exporter may change (consumers rely on the CSV contract).
+   An ordinary session without those features can fill any gaps in the issue.
 3. **Verify.** In the PR draft, record the input rows `B, A`, how to run the
    export, and the observed rows `B, A`. This checks retention and order.
    Import into another application remains unverified.
@@ -157,5 +159,5 @@ guidance before merging.
 In a new OpenChamber session, start at the project map, read the pinned
 standards, and follow the issue to the contract and PR. Compare the latest
 commit with the reviewed SHA. If the exporter changed after review, resume
-with the affected checks and independent review. The issue and PR should
-explain the agreed scope, evidence, and remaining work without session history.
+with the affected checks and independent review. Use the issue, PR, and any
+accessible task records to identify the agreed scope, evidence, and next step.

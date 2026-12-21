@@ -5,17 +5,20 @@
 Use the issue to describe the problem, scope, observable acceptance criteria,
 and current status. Link to the decisions and contracts that govern the work.
 
-Whether a session starts the work directly or accepts a delegated task, it
-must keep enough context for another session to resume without the original
-conversation or runtime-specific notes. Use the issue, pull request, or
-other existing project records to answer these questions:
+Whether a session starts work directly or accepts a delegated task, it must
+keep enough context for whoever resumes the work to answer these questions
+without having to reread the conversation:
 
 - What is the goal, what constraints apply, and which actions are authorized?
 - What has been done, what is blocked, and what comes next?
 - Which decisions affect the remaining work, and why were they made?
 
-Update only what changes. Link to existing answers and keep private details
-within their authorized audience. No separate file or decision log is required.
+Prefer built-in runtime features and existing records that the next contributor
+can access. If a dedicated feature is missing or its contents are inaccessible,
+use other available records, such as the issue or pull request. Keep the
+required issue and pull request summaries current. Link to accessible evidence
+and summarize only what is missing. Keep private details within their authorized
+audience. Do not maintain duplicate records. No separate file is required.
 Keep scratch notes, detailed plans, and routine progress in the session.
 At completion, [check what is safe to release](#clean-up-at-task-completion).
 
