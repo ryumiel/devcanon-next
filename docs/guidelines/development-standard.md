@@ -95,8 +95,11 @@ shells, pending waits, or other use. Check the worktree and its submodules
 for uncommitted changes, untracked files, Git-ignored user data, and commits
 at risk. Assess what the action could actually lose and what the runtime's
 safeguards and recovery features cover.
-If anything needs protection or safety is uncertain, leave the affected
-resource in place and report why.
+
+If one lookup fails, weigh other verifiable evidence alongside the risk of
+loss and what can be recovered. If any required check remains incomplete,
+anything needs protection, or material uncertainty about safety remains,
+leave the affected resource in place and report why.
 
 The delegator is responsible for work and review sessions it created directly.
 After accepting the results and summarizing the necessary outcomes and limits,
