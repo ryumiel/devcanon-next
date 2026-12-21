@@ -16,8 +16,14 @@
 
 ## Verification
 
-<!-- For each criterion, give the check, observation, and remaining uncertainty.
-Link original runs, reviews, findings, and follow-ups for the revision. -->
+<!-- Before opening, obtain a PASS on the exact head SHA from a reviewer who
+did not implement the change. In this initial body, name the reviewer, SHA,
+result, and evidence for how findings were handled (or state there were none).
+For each criterion, give the check, observation, and remaining uncertainty.
+Link original runs and reviews, using comments for details or follow-ups as
+needed. If the head changes, obtain a new independent PASS on the final SHA.
+Merge only after independent review, Codex Connector Review, and CI pass on
+that SHA and all blocking findings are resolved. -->
 
 ## Related Issues
 
