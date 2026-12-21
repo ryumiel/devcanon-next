@@ -143,14 +143,16 @@ guidance before merging.
    them, return to the decision owner. Record any agreed change, the old and
    new criteria, rationale, and evidence of agreement in the issue.
 2. **Implement.** In OpenChamber, read the project's pinned standards and
-   fix the dropped final row. Link the PR to the issue. Keep working notes
-   in the session.
-3. **Verify.** In the PR, record the input rows `B, A`, how to run the
+   fix the dropped final row. Note in the issue that verification comes next
+   and only the exporter may change because consumers rely on the existing
+   CSV contract. Link the PR to the issue when opened.
+3. **Verify.** In the PR draft, record the input rows `B, A`, how to run the
    export, and the observed rows `B, A`. This checks retention and order.
    Import into another application remains unverified.
-4. **Review.** A reviewer who did not implement the fix checks the PR
-   revision against the criterion and evidence. Record the reviewer, SHA,
-   findings, resolutions, and follow-up checks on changed revisions.
+4. **Review.** The implementing session delegates directly to a fresh,
+   read-only subagent uninvolved in the fix. It checks the diff against the
+   criterion and evidence. Record the reviewer, SHA, verdict, findings,
+   resolutions, and follow-up checks on changed revisions.
 
 In a new OpenChamber session, start at the project map, read the pinned
 standards, and follow the issue to the contract and PR. Compare the latest

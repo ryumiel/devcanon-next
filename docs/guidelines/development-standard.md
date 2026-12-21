@@ -4,7 +4,19 @@
 
 Use the issue to describe the problem, scope, observable acceptance criteria,
 and current status. Link to the decisions and contracts that govern the work.
-Keep working notes, plans, and execution progress in the session.
+
+Whether a session starts the work directly or accepts a delegated task, it
+must keep enough context for another session to resume without the original
+conversation or runtime-specific notes. Use the issue, pull request, or
+other existing project records to answer these questions:
+
+- What is the goal, what constraints apply, and which actions are authorized?
+- What has been done, what is blocked, and what comes next?
+- Which decisions affect the remaining work, and why were they made?
+
+Update only what changes. Link to existing answers and keep private details
+within their authorized audience. No separate file or decision log is required.
+Keep scratch notes, detailed plans, and routine progress in the session.
 At completion, [check what is safe to release](#clean-up-at-task-completion).
 
 Link the pull request to the issue. Briefly summarize the change, verification
@@ -54,14 +66,23 @@ what the rule requires.
 
 ## Review the actual revision independently
 
-A reviewer who did not implement the change examines the actual revision
+The implementing session must delegate review directly to a fresh, read-only
+subagent that took no part in implementation. This applies equally when the
+session starts work directly or receives it from another session. A separate
+review assignment by a coordinator cannot substitute for this delegation.
+
+The reviewer examines the actual diff at the proposed final commit SHA
 against the agreed criteria and supporting evidence. Confirm the reviewer's
-PASS for that revision in the session. Briefly identify the reviewer,
+explicit PASS for that SHA in the session. Briefly identify the reviewer,
 revision, result, and how relevant findings were handled or what remains
 open. Use existing review metadata where available.
 
-For a new revision within the agreed scope, independently review the affected
-changes, recheck relevant findings, and confirm PASS on the final revision.
+If delegation is unavailable or unauthorized, record that independent review
+is unmet and why. Never self-approve or infer a PASS. Stop before any step
+that requires review until the required PASS is confirmed.
+
+If the SHA changes, delegate review again for the affected changes, have the
+reviewer recheck relevant findings, and confirm PASS on the final SHA.
 Revisit shaping only if the changes call the agreed intent, scope, contract,
 or criteria into question.
 
