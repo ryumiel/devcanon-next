@@ -10,6 +10,8 @@ runs the same [checks](scripts/check.mjs) on pushes and pull requests using
 Node.js 24 on Ubuntu. The command checks JavaScript syntax under `scripts/`
 with `node --check`, validates the working tree's Markdown, and runs
 `node --test`. The local hooks each run a narrower check described below.
+On pull requests, Actions also checks the event's title and body. See
+[how to check a draft locally](docs/guidelines/pr-guideline.md#check-a-draft).
 
 For documentation alone, run `node scripts/check-docs.mjs`.
 The [checker](scripts/check-docs.mjs) uses only built-in modules. It scans
@@ -103,6 +105,8 @@ format checks.
 
 ## Pull requests
 
+Use the [local PR guideline](docs/guidelines/pr-guideline.md) for the title,
+body, and links to review and CI evidence.
 Identify which shared standards or local practices changed.
 Follow the [development standard](docs/guidelines/development-standard.md)
 for recording verification and review, including when there is no pull request.

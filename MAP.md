@@ -17,6 +17,7 @@
 
 - [How do we change DevCanon-next itself?](WORKFLOW.md)
 - [How do I run the same checks as CI?](CONTRIBUTING.md#verification)
+- [How do I title a pull request, write its body, and link evidence?](docs/guidelines/pr-guideline.md)
 - [What should we check and include in commits and pull requests?](CONTRIBUTING.md)
 - [What format should a commit message use?](CONTRIBUTING.md#commit-messages)
 - [How do I enable, test, or remove the local Git hooks?](CONTRIBUTING.md#local-git-hooks)

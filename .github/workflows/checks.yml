@@ -1,6 +1,9 @@
 name: Repository checks
 
-on: [push, pull_request]
+on:
+  push:
+  pull_request:
+    types: [opened, synchronize, reopened, edited, ready_for_review]
 
 permissions:
   contents: read
@@ -16,3 +19,6 @@ jobs:
         with:
           node-version: 24
       - run: node scripts/check.mjs
+      - name: Check pull request title and body
+        if: github.event_name == 'pull_request'
+        run: node scripts/check-pr.mjs "$GITHUB_EVENT_PATH"
