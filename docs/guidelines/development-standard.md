@@ -5,6 +5,7 @@
 Use the issue to describe the problem, scope, observable acceptance criteria,
 and current status. Link to the decisions and contracts that govern the work.
 Keep working notes, plans, and execution progress in the session.
+At completion, [check what is safe to release](#clean-up-at-task-completion).
 
 Link the pull request to the issue. Briefly summarize the change, verification
 results, limits, and review outcome in the pull request or, if there is none,
@@ -80,3 +81,26 @@ the agreed outcome.
 This rule excludes original GitHub records, sessions themselves, user
 materials, and existing backups. It grants no deletion authority and leaves
 all safety requirements in force.
+
+## Clean up at task completion
+
+Clean up temporary resources dedicated to the task within existing permissions
+and runtime rules. Prefer the runtime's supported archive and cleanup features
+for completed agent sessions and worktrees. Handle these separately from
+temporary verification materials.
+
+Where applicable, confirm that related pull requests have merged and issues
+have closed. Verify exclusive task ownership and check for active sessions,
+shells, pending waits, or other use. Check the worktree and its submodules
+for uncommitted changes, untracked files, Git-ignored user data, and commits
+at risk. Assess what the action could actually lose and what the runtime's
+safeguards and recovery features cover.
+If anything needs protection or safety is uncertain, leave the affected
+resource in place and report why.
+
+The delegator is responsible for work and review sessions it created directly.
+After accepting the results and summarizing the necessary outcomes and limits,
+archive those sessions by default if the safeguards above hold and no
+follow-up remains. Exclude user sessions and sessions owned by others.
+Skip sessions confirmed archived as a group. If there is no separate worktree
+or its cleanup is deferred, assess each session independently.
