@@ -6,10 +6,10 @@ Use the issue to describe the problem, scope, observable acceptance criteria,
 and current status. Link to the decisions and contracts that govern the work.
 Keep working notes, plans, and execution progress in the session.
 
-Link the pull request to the issue. Use the pull request to record the change,
-evidence for each criterion, and the full review history, including findings,
-their resolution, and follow-up reviews. If there is no pull request, keep
-these records in the issue. Durable links can stand in for the records.
+Link the pull request to the issue. Briefly summarize the change, verification
+results, limits, and review outcome in the pull request or, if there is none,
+in the issue. Use original CI and review records where available. Link them
+as needed and avoid duplicating results across issues, bodies, and comments.
 
 ## Shape the work before implementing it
 
@@ -38,9 +38,10 @@ required by each criterion.
 Minimize unnecessary agent runs while waiting for asynchronous verification
 results.
 
-For each criterion, record how to repeat the check, what was observed, and
-what remains unverified. If an input was unavailable, identify the conclusion
-that remains open. Runtime completion alone does not establish acceptance.
+Run the checks. For each criterion, include only what readers need to repeat
+the check, understand the result, and identify what remains unverified.
+If an input was unavailable, identify the conclusion that remains open.
+Runtime completion alone does not establish acceptance.
 
 For example, inspecting a serialized command can confirm its format. To show
 that the receiving application accepted the command, obtain evidence from
@@ -53,10 +54,29 @@ what the rule requires.
 ## Review the actual revision independently
 
 A reviewer who did not implement the change examines the actual revision
-against the agreed criteria and supporting evidence. Identify the reviewer
-and revision, using existing review metadata where available. Record how
-each finding was addressed or why it remains open.
+against the agreed criteria and supporting evidence. Confirm the reviewer's
+PASS for that revision in the session. Briefly identify the reviewer,
+revision, result, and how relevant findings were handled or what remains
+open. Use existing review metadata where available.
 
 For a new revision within the agreed scope, independently review the affected
-changes and recheck relevant findings. Revisit shaping only if the changes
-call the agreed intent, scope, contract, or criteria into question.
+changes, recheck relevant findings, and confirm PASS on the final revision.
+Revisit shaping only if the changes call the agreed intent, scope, contract,
+or criteria into question.
+
+## Discard temporary verification materials by default
+
+Treat local verification outputs as temporary. Complete the required checks
+and independent review, address findings, and summarize the necessary results
+and limits in the issue or pull request. Then discard the temporary verification
+logs and detailed independent review materials created for this task by default.
+Retain only what the user or project explicitly requires. Make no separate copies.
+
+Unless explicitly required by the user or project, do not duplicate logs,
+create backups, manifests, transcripts or reports, or compare every hash
+solely to prove that a procedure ran. Perform comparisons needed to verify
+the agreed outcome.
+
+This rule excludes original GitHub records, sessions themselves, user
+materials, and existing backups. It grants no deletion authority and leaves
+all safety requirements in force.

@@ -35,26 +35,28 @@ under it. Template comments are prompts; remove them as you write.
 - **Verification:** Connect each criterion to a repeatable check, observed
   result, and [limits of the evidence](development-standard.md#show-what-the-evidence-supports).
   In the initial body, name the independent reviewer, give the reviewed SHA
-  and result, and briefly explain how each finding was handled, citing the
-  evidence. If there were no findings, say so.
+  and verdict, and briefly explain how any relevant findings were handled.
 - **Related Issues:** Put one local issue reference per line. Use `Closes #123`
   when merging should close the issue, or `Refs #123` to keep it open. Use
   positive decimal numbers without leading zeros. Put explanations in **Why**.
 
-After opening, link original GitHub Actions runs, reviews, findings, and
-follow-ups as they become available. Link PR comments as needed for details
-or subsequent reviews. If the head changes, obtain a new independent PASS
-on the final SHA before merging.
+Use the original GitHub Actions runs and Codex Connector Review results.
+Link them when useful. Do not copy results into the issue, PR, or comments.
+If the head changes after opening, obtain a new independent PASS on the
+final SHA before merging. Add a short follow-up only if the existing record
+omits information needed to assess that revision.
 
-Keep live results in their original records. A hand-maintained status checklist
-can go stale when a review finishes or a new commit changes the revision.
-For example, compare [PR #2](https://github.com/ryumiel/devcanon-next/pull/2)
-with its [Connector receipt](https://github.com/ryumiel/devcanon-next/pull/2#issuecomment-7913300475).
+Complete verification and independent review, address findings, and summarize
+results and limits in the PR. Then [discard temporary materials by default](development-standard.md#discard-temporary-verification-materials-by-default)
+under existing permissions and safeguards. This covers only temporary
+verification logs and detailed independent review materials created for the
+task. Keep only what the user or project explicitly requires. Make no separate
+copies. Exclude GitHub originals, sessions, user materials, and existing backups.
 
 ## Worked example
 
-This example rewrites PR #2 in the local format. It shows the initial review
-alongside evidence added after opening. Use your own revision and results.
+This example summarizes [PR #2](https://github.com/ryumiel/devcanon-next/pull/2)
+with its final results. Use your own revision and results.
 
 Title: `docs(adoption): explain how to verify a pinned standards revision`
 
@@ -77,22 +79,19 @@ The shared rules stay unchanged. Each new consumer clone needs local setup.
 
 ## Verification
 
-Independent review: PASS. The **Independent document reviewer**, who did
-not implement the change, reviewed AC1–5 at `ab33b9b3fa01a87769c00921b19f81eeed62cea3`
-and [reported no blocking findings](https://github.com/ryumiel/devcanon-next/pull/2).
+Independent document reviewer: PASS on `ab33b9b3fa01a87769c00921b19f81eeed62cea3`
+for AC1–6. No open blockers.
 
-At ab33b9b, follow the map and read both pinned files from each worktree
-(AC1–2). Both returned the same blob IDs even with uncommitted source edits.
-For AC3–4, remove the location and register it again, then change and revert
-the pin in a test clone. Access recovered and the original IDs returned.
-The upgrade was simulated; permission denial was untested.
-For AC5–6, trace the export example and try resuming from the issue and PR.
-A fresh reader reconstructed the scope and limitations without session history.
+- AC1–2: Follow the map and read the pinned files in both worktrees. The
+  contents matched despite local edits.
+- AC3–4: Register the missing location again, then change and revert the pin
+  in a test clone. Access recovered and the original files returned. The
+  upgrade was simulated; permission denial was untested.
+- AC5–6: Trace the export example and resume from the issue and PR. A fresh
+  reader identified the agreed scope and limits without session history.
 
-[Checks](https://github.com/ryumiel/devcanon-next/actions/runs/50807204163)
-and [Connector review](https://github.com/ryumiel/devcanon-next/pull/2#issuecomment-7913267567)
-cover ab33b9b. The same reviewer rechecked AC1–6 with the additional evidence
-at that SHA and reported PASS with no open blockers.
+[CI](https://github.com/ryumiel/devcanon-next/actions/runs/50807204163) ·
+[Connector review](https://github.com/ryumiel/devcanon-next/pull/2#issuecomment-7913267567)
 
 ## Related Issues
 
