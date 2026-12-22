@@ -2,8 +2,8 @@
 
 DevCanon-next aims to help people and agents take work from an idea to a
 reviewed change using three lightweight Skills and OpenChamber's native
-sessions and delegation. This revision includes source for all three Skills.
-User-level setup and runtime verification are still planned.
+sessions and delegation. [Install all three Skills for your user](docs/adoption.md#install-for-one-user)
+from a Git revision you choose.
 
 ## Why
 
