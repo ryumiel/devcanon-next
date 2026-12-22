@@ -2,8 +2,7 @@
 
 DevCanon-next aims to help people and agents take work from an idea to a
 reviewed change using three lightweight Skills and OpenChamber's native
-sessions and delegation. [Install all three Skills for your user](docs/adoption.md#install-for-one-user)
-from a Git revision you choose.
+sessions and delegation.
 
 ## Why
 
@@ -31,26 +30,17 @@ Working in another repository? Start with [what your project controls](docs/adop
 Changing DevCanon-next? Use the [repository map](MAP.md#working-on-devcanon-next)
 to find our maintenance rules.
 
-## Inspect user Skill links
+## Use the Skills from a Git checkout
 
-From this checkout with [Node.js and pnpm](CONTRIBUTING.md#verification),
-run `pnpm devcanon` for help or `pnpm devcanon status` for a read-only
-comparison. It shows each source directory and the corresponding entry in
-`~/.config/opencode/skills`. If you set `XDG_CONFIG_HOME`, the CLI checks
-`opencode/skills` under that path. The selected base (XDG or home directory)
-must be absolute without `..` components.
-A matching link points directly to that Skill directory in this checkout.
-The [manual installation](docs/adoption.md#install-for-one-user) produces
-ordinary directories. Status does not verify their contents, Skill discovery
-or loading. It stops at linked parents and reports inspection errors with a
-nonzero exit.
+[Set up all three Skills for your user](docs/adoption.md#install-for-one-user)
+with Git, Node.js 24+ and the pinned pnpm. The checkout supplies both the CLI
+and the live Skill directories. From its root, run `pnpm devcanon` for help
+or `pnpm devcanon status` to inspect links. Changes to the working tree are
+visible through the links immediately.
 
-To link the working checkout instead of installing fixed copies, preview
-`pnpm devcanon install --dry-run` or `pnpm devcanon uninstall --dry-run`.
-Omit `--dry-run` to apply the plan with no concurrent writers. Changes in
-this checkout become visible through the links. Uninstall removes matching
-manual symlinks too. See the [link rules](docs/arch/skill-links.md) for
-conflicts, Windows requirements and recovery.
+[Update, pin or roll back](docs/adoption.md#change-revisions) in place.
+[Remove the links](docs/adoption.md#remove-the-links) before moving or deleting
+the checkout.
 
 ## Non-goals
 

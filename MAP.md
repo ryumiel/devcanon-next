@@ -1,12 +1,15 @@
 # Repository map
 
 - [Which Skill fits my task?](README.md#which-skill-fits-the-task)
-- [How do I inspect, install or remove links to this checkout?](README.md#inspect-user-skill-links)
-- [How do I install, verify, update, restore or remove the Skills for my user?](docs/adoption.md#install-for-one-user)
+- [How do I set up the CLI, install the Skills and verify loading?](docs/adoption.md#install-for-one-user)
+- [How do I switch from manual copies?](docs/adoption.md#switch-from-manual-copies)
+- [How do I update, pin or roll back the linked Skills?](docs/adoption.md#change-revisions)
+- [How do I uninstall before moving the checkout?](docs/adoption.md#remove-the-links)
+- [What if a preview reports conflicts or a change stops midway?](docs/adoption.md#resolve-conflicts-and-retry)
 - [How do I shape a GitHub Issue and assess readiness?](skills/devcanon-shape/SKILL.md)
 - [How do I deliver one Issue directly or by delegation?](skills/devcanon-issue/SKILL.md)
 - [How do I coordinate work across dependent Issues?](skills/devcanon-lead/SKILL.md)
-- [What does my project control, and what if it already pins a revision?](docs/adoption.md)
+- [What does my project control, including existing revision pins?](docs/adoption.md)
 - [How will we judge the pilot?](README.md#what-would-make-the-pilot-successful)
 - [Where should an agent start?](AGENTS.md)
 
