@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { validate } from './pr-format.mjs';
+import { validate } from './pr-format.ts';
 
 try {
   const path = process.argv[2];
@@ -8,6 +8,6 @@ try {
   const errors = validate(event.pull_request);
   if (errors.length) throw new Error(errors.join('\n'));
 } catch (error) {
-  console.error(`PR format: ${error.message}`);
+  console.error(`PR format: ${error instanceof Error ? error.message : error}`);
   process.exitCode = 1;
 }

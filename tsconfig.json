@@ -8,10 +8,8 @@
     "noEmit": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
-    "verbatimModuleSyntax": true,
-    "allowJs": true,
-    "checkJs": true
+    "verbatimModuleSyntax": true
   },
-  "include": ["scripts/check.mjs", "**/*.ts", "**/*.mts", "**/*.cts"],
+  "include": ["**/*.ts", "**/*.mts", "**/*.cts"],
   "exclude": ["node_modules", ".ephemeral"]
 }

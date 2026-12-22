@@ -4,34 +4,46 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { validate } from './pr-format.mjs';
+import { validate } from './pr-format.ts';
 
 const guide = readFileSync('docs/guidelines/pr-guideline.md', 'utf8').replaceAll('\r\n', '\n');
 const template = readFileSync('.github/pull_request_template.md', 'utf8');
-const title = /^Title: `(.+)`$/m.exec(guide)[1];
-const body = /```markdown\n([\s\S]*?)\n```/.exec(guide)[1];
+function example(pattern: RegExp): string {
+  const value = pattern.exec(guide)?.[1];
+  assert.ok(value, `Missing worked PR example: ${pattern}`);
+  return value;
+}
+const title = example(/^Title: `(.+)`$/m);
+const body = example(/```markdown\n([\s\S]*?)\n```/);
 
-function check(changes = {}, problem) {
+function check(changes: { title?: string; body?: string | null }, problem?: RegExp) {
   const errors = validate({ title, body, ...changes });
   if (problem) assert.match(errors.join('\n'), problem, JSON.stringify(changes));
   else assert.deepEqual(errors, []);
 }
 
-test('the worked example passes using the same event file argument as Actions', t => {
-  const dir = mkdtempSync(join(tmpdir(), 'pr event '));
-  t.after(() => rmSync(dir, { recursive: true, force: true }));
-  const path = join(dir, 'payload.json');
-  writeFileSync(path, JSON.stringify({ action: 'opened', pull_request: { title, body } }));
-  const result = spawnSync(process.execPath, ['scripts/check-pr.mjs', path], { encoding: 'utf8' });
-  assert.equal(result.status, 0, result.stderr);
-});
-
-test('an edited event with an invalid body fails on stdin', () => {
-  const input = JSON.stringify({ action: 'edited', pull_request: { title, body: template } });
-  const result = spawnSync(process.execPath, ['scripts/check-pr.mjs', '-'], { input, encoding: 'utf8' });
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /Fill in ## Summary/);
-});
+for (const source of ['event file', 'stdin']) {
+  test(`PR checker accepts the worked example and rejects an empty template via ${source}`, t => {
+    let path = '-';
+    if (source === 'event file') {
+      const dir = mkdtempSync(join(tmpdir(), 'pr event '));
+      t.after(() => rmSync(dir, { recursive: true, force: true }));
+      path = join(dir, 'payload.json');
+    }
+    function run(action: string, body: string) {
+      const event = JSON.stringify({ action, pull_request: { title, body } });
+      if (path !== '-') writeFileSync(path, event);
+      return spawnSync(process.execPath, ['scripts/check-pr.ts', path], {
+        input: path === '-' ? event : undefined, encoding: 'utf8',
+      });
+    }
+    const valid = run('opened', body);
+    assert.equal(valid.status, 0, valid.stderr);
+    const invalid = run('edited', template);
+    assert.equal(invalid.status, 1);
+    assert.match(invalid.stderr, /Fill in ## Summary/);
+  });
+}
 
 test('PR titles have a typed prefix, optional scope and at most 80 UTF-16 units', () => {
   const limit = 'docs: ' + 'x'.repeat(72) + '🚀';
@@ -45,7 +57,7 @@ test('PR titles have a typed prefix, optional scope and at most 80 UTF-16 units'
 });
 
 test('template prompts alone fail; completing all six sections passes', () => {
-  const headings = text => text.match(/^## .+$/gm);
+  const headings = (text: string) => text.match(/^## .+$/gm) ?? [];
   assert.deepEqual(headings(template), headings(body));
   check({ body: template }, /Fill in ## Summary/);
   const filled = template.replace(/<!--[\s\S]*?-->/g, (_, index) =>

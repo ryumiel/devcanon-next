@@ -1,6 +1,6 @@
 * text=auto eol=lf
 *.md text eol=lf
-*.mjs text eol=lf
+*.ts text eol=lf
 .gitattributes text eol=lf
 scripts/hooks/* text eol=lf
 *.bat text eol=crlf

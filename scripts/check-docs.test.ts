@@ -3,14 +3,14 @@ import { spawnSync } from 'node:child_process';
 import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { test } from 'node:test';
+import { test, type TestContext } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
-function fixture(t) {
+function fixture(t: TestContext) {
   const cwd = mkdtempSync(join(tmpdir(), 'docs-'));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
-  const checker = fileURLToPath(new URL('./check-docs.mjs', import.meta.url));
-  return function check(text) {
+  const checker = fileURLToPath(new URL('./check-docs.ts', import.meta.url));
+  return function check(text: string) {
     writeFileSync(join(cwd, 'guide.md'), text);
     return spawnSync(process.execPath, [checker], { cwd, encoding: 'utf8' });
   };

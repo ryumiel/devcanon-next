@@ -5,7 +5,7 @@ const types = [
   "test", "docs", "build", "ops", "chore",
 ];
 
-function check(message) {
+function check(message: string) {
   const lines = [];
   for (const raw of message.split(/\r?\n/)) {
     // A leading "#" can be a literal subject from git commit -m.
@@ -38,6 +38,6 @@ try {
   const problem = check(readFileSync(path, "utf8"));
   if (problem) throw new Error(problem);
 } catch (error) {
-  console.error(`commit-msg: ${error.message}`);
+  console.error(`commit-msg: ${error instanceof Error ? error.message : error}`);
   process.exitCode = 1;
 }

@@ -95,21 +95,21 @@ Closes #1
 
 ## Check a draft
 
-Run `node scripts/check-pr.mjs path/to/event.json` with a UTF-8 GitHub
+Run `node scripts/check-pr.ts path/to/event.json` with a UTF-8 GitHub
 `pull_request` event or a local JSON object containing `pull_request.title`
 and `pull_request.body` as strings. For an existing PR, pass its number to
 GitHub CLI and pipe the result to the checker:
 
 ```sh
-gh pr view 123 --json title,body --jq '{pull_request: .}' | node scripts/check-pr.mjs -
+gh pr view 123 --json title,body --jq '{pull_request: .}' | node scripts/check-pr.ts -
 ```
 
 The [workflow](../../.github/workflows/checks.yml) checks openings, pushes to
 the PR, reopenings, edits (including title or body), and transitions to ready
 for review. A plain branch push runs repository checks without PR metadata.
-Run `node scripts/check.mjs` locally to exercise the format tests too.
+Run `node scripts/check.ts` locally to exercise the format tests too.
 
-The [format checker](../../scripts/pr-format.mjs) recognizes a limited Markdown
+The [format checker](../../scripts/pr-format.ts) recognizes a limited Markdown
 format. Use plain prose or bullets. Comments, quotations, code examples,
 and placeholders such as `TODO`, `TBD`, or `...` alone cannot fill a section.
 Keep issue lines outside such examples. CI checks structure and syntax.

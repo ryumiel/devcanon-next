@@ -23,4 +23,4 @@ jobs:
       - run: pnpm check
       - name: Check pull request title and body
         if: github.event_name == 'pull_request'
-        run: node scripts/check-pr.mjs "$GITHUB_EVENT_PATH"
+        run: node scripts/check-pr.ts "$GITHUB_EVENT_PATH"
