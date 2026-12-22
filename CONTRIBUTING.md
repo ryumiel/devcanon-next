@@ -40,8 +40,8 @@ Also check the meaning of the guidance:
 
 - Follow changed relative links and any links to moved content. Check that
   each reaches the intended file and heading.
-- When a shared rule changes, check that local guidance and examples still
-  agree with it.
+- When a role or maintenance rule changes, check affected guidance and
+  examples against the [project boundaries](docs/adoption.md).
 - For navigation changes, try a task from the [repository map](MAP.md) using
   the [documentation standard](docs/guidelines/documentation-standard.md)
   to evaluate whether a reader can find and apply the guidance.
@@ -107,6 +107,6 @@ format checks.
 
 Use the [local PR guideline](docs/guidelines/pr-guideline.md) for the title,
 body, and links to review and CI evidence.
-Identify which shared standards or local practices changed.
+Identify which roles or local practices changed.
 Follow the [development standard](docs/guidelines/development-standard.md)
 for recording verification and review, including when there is no pull request.

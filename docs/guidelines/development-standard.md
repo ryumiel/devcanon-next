@@ -1,5 +1,8 @@
 # Development standard
 
+This standard governs changes to DevCanon-next. For work elsewhere,
+follow the [target project's rules](../adoption.md).
+
 ## Track work in the issue
 
 Use the issue to describe the problem, scope, observable acceptance criteria,
