@@ -4,12 +4,11 @@ Follow the [local workflow](WORKFLOW.md) when changing this repository.
 
 ## Verification
 
-Use Node.js 24 or later, Git and the pnpm version pinned in
-[package.json](package.json). From the repository root, install the locked
-development dependencies, list the available commands and run the full suite:
+Use the [checkout prerequisites and frozen install](docs/adoption.md#install-for-one-user).
+You can skip user Skill linking. From the repository root, list development
+commands and run the full suite:
 
 ```sh
-pnpm install --frozen-lockfile
 pnpm run
 pnpm check
 ```
@@ -30,7 +29,7 @@ imports (including `.ts`), `import type` for types and syntax Node can erase.
 Avoid features that require code generation, such as enums and parameter
 properties. Exercise new code with Node as well as the type checker.
 
-Run `node --test src/cli.test.ts` for the [CLI](README.md#inspect-user-skill-links).
+Run `node --test src/cli.test.ts` for the [CLI](src/cli.ts).
 Keep tests isolated in temporary homes and configuration directories.
 The CLI uses Node's `parseArgs` for three commands and two flags. A library
 such as Commander could generate help and dispatch subcommands, but adds
