@@ -19,10 +19,10 @@ function fixture(t: TestContext) {
   t.after(() => rmSync(home, { recursive: true }));
   const config = join(home, 'config');
   const root = join(config, 'opencode', 'skills');
-  function run(args: string[], xdg = config) {
+  function run(args: string[], xdg = config, profile = home) {
     const result = spawnSync(process.execPath, [cli, ...args], {
       cwd: home,
-      env: { ...process.env, HOME: home, USERPROFILE: home, XDG_CONFIG_HOME: xdg },
+      env: { ...process.env, HOME: profile, USERPROFILE: profile, XDG_CONFIG_HOME: xdg },
       encoding: 'utf8',
     });
     assert.ifError(result.error);
@@ -64,10 +64,15 @@ test('configuration paths cannot hide linked parents behind ".."', t => {
   const { home, run } = fixture(t);
   const alias = join(home, 'alias');
   symlinkSync(home, alias, linkType);
-  const result = run(['status'], `${alias}/../config`);
-  assert.equal(result.status, 1);
-  assert.match(result.stderr, /XDG_CONFIG_HOME.*\.\./);
-  assert.doesNotMatch(result.stdout, /Destination:/);
+  const ambiguous = `${alias}/../config`;
+  const explicit = run(['status'], ambiguous);
+  const fallback = run(['status'], '', ambiguous);
+  assert.match(explicit.stderr, /XDG_CONFIG_HOME.*\.\./);
+  assert.match(fallback.stderr, /Home directory.*\.\./);
+  for (const result of [explicit, fallback]) {
+    assert.equal(result.status, 1);
+    assert.doesNotMatch(result.stdout, /Destination:/);
+  }
   assert.ok(lstatSync(alias).isSymbolicLink());
 });
 

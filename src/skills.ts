@@ -6,11 +6,13 @@ const ids = ['devcanon-shape', 'devcanon-issue', 'devcanon-lead'] as const;
 const separator = sep === '\\' ? /[\\/]/ : /\//;
 
 export function skillPaths() {
-  const config = process.env.XDG_CONFIG_HOME || join(homedir(), '.config');
-  if (!isAbsolute(config)) throw new Error('XDG_CONFIG_HOME must be absolute');
-  if (config.split(separator).includes('..')) {
-    throw new Error('XDG_CONFIG_HOME must not contain ".." components');
+  const xdg = process.env.XDG_CONFIG_HOME;
+  const base = xdg || homedir();
+  const label = xdg ? 'XDG_CONFIG_HOME' : 'Home directory';
+  if (!isAbsolute(base) || base.split(separator).includes('..')) {
+    throw new Error(`${label} must be absolute without ".." components`);
   }
+  const config = xdg || join(base, '.config');
   return ids.map(id => ({
     id,
     source: resolve(import.meta.dirname, '../skills', id),
