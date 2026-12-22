@@ -26,7 +26,7 @@ Keep scratch notes, detailed plans, and routine progress in the session.
 At completion, [check what is safe to release](#clean-up-at-task-completion).
 
 Link the pull request to the issue. Briefly summarize the change, verification
-results, limits, and review outcome in the pull request or, if there is none,
+results, limits, and remaining risks in the pull request or, if there is none,
 in the issue. Use original CI and review records where available. Link them
 as needed and avoid duplicating results across issues, bodies, and comments.
 
@@ -57,8 +57,9 @@ required by each criterion.
 Minimize unnecessary agent runs while waiting for asynchronous verification
 results.
 
-Run the checks. For each criterion, include only what readers need to repeat
-the check, understand the result, and identify what remains unverified.
+Run the checks. For each criterion, keep enough evidence in the session or
+handoff to repeat the check, understand the result, and identify what remains
+unverified. Follow the [PR guideline](pr-guideline.md#body) for the summary.
 If an input was unavailable, identify the conclusion that remains open.
 Runtime completion alone does not establish acceptance.
 
@@ -79,9 +80,10 @@ review assignment by a coordinator cannot substitute for this delegation.
 
 The reviewer examines the actual diff at the proposed final commit SHA
 against the agreed criteria and supporting evidence. Confirm the reviewer's
-explicit PASS for that SHA in the session. Briefly identify the reviewer,
-revision, result, and how relevant findings were handled or what remains
-open. Use existing review metadata where available.
+explicit PASS for that SHA in the session. Keep the reviewer, revision,
+verdict, and disposition of findings in the session and any handoff.
+Use existing review metadata where available. Describe any remaining risks
+in the PR without including independent review metadata.
 
 If delegation is unavailable or unauthorized, record that independent review
 is unmet and why. Never self-approve or infer a PASS. Stop before any step

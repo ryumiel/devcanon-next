@@ -67,9 +67,14 @@ commit fixes and repeat independent review.
 
 Check project policy and permission separately for pushing and opening a PR.
 Before opening, confirm the published head matches the independent PASS.
-Link the Issue and follow the project template. Include in the initial PR
-Verification the per-criterion checks, results and limits, reviewer identity,
-reviewed SHA, verdict and disposition of findings.
+Link the Issue and follow the project's PR template and policies. Summarize
+the checks that matter to reviewers, what they showed and any relevant
+limits or remaining risks. Include reproduction steps when useful.
+
+Keep detailed evidence for each criterion in the session or handoff unless
+the project requires it in the PR. Exclude independent review metadata
+from the PR description: reviewer identity, model, reviewed SHA, verdict
+and session or message IDs.
 
 Prefer native OpenChamber PR Wait. Supplement only a verified coverage gap
 with a bounded model-free check of the missing result. Avoid repeated agent
@@ -92,9 +97,9 @@ proceeding. Recheck authority and gates.
 
 At a pause or completion, return the result to the requester or delegator.
 Keep accessible Issue and PR records current within permissions; otherwise
-provide the owner with the missing update. Include status, scope, authority,
-decisions and reasons, revision, evidence and limits, review, blockers and
-next steps. Link existing records instead of duplicating logs.
+provide the owner with the missing update. In the handoff, include status,
+scope, authority, decisions and reasons, revision, evidence and limits,
+review, blockers and next steps. Link existing records instead of duplicating logs.
 
 Confirm the actual outcome, including merge where required, before closing
 the Issue if authorized. Verify closure. After handoff, discard only owned
