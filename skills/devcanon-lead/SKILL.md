@@ -30,11 +30,18 @@ Protect private data and user materials.
 ## Delegate each ready Issue
 
 Give each implementing session its Issue, project sources, constraints,
-permissions, workspace and expected result. Require it to explicitly load
-`devcanon-issue` in its own session and confirm the load before starting.
-Neither a name in the prompt nor assumed inheritance confirms loading.
-If delegation is unavailable or unauthorized, or loading is unconfirmed,
-hold that assignment and report the gap.
+permissions, workspace and expected result. Include these instructions in
+every implementation assignment:
+
+> Before starting work, call the `skill` tool in this session with the exact
+> ID `devcanon-issue`. If the call fails or you cannot confirm that it returned
+> the Skill instructions, stop and report the blocker. Otherwise, follow those
+> instructions without sending a separate acknowledgement.
+
+Silence cannot tell you whether the implementer skipped the call. When you
+need to verify loading, check the implementing session's tool result for
+that ID. If delegation is unavailable or unauthorized, loading is blocked,
+or required evidence is missing, hold that assignment and report the gap.
 
 The implementer follows the same procedure as for direct delivery, including
 directly assigning a fresh, read-only independent reviewer of its actual diff.

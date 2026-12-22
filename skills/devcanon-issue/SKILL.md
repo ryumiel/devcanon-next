@@ -8,11 +8,8 @@ metadata:
 # Deliver one GitHub Issue
 
 For a direct request, select `$devcanon-issue` in OpenChamber's composer.
-For an explicit assignment to use this Skill, the implementing session must
-load `devcanon-issue` itself. Confirm the Skill loaded in that session.
-Neither plain text nor assumed inheritance confirms loading. If it cannot be
-confirmed, report the gap and pause. Both paths follow the steps below.
-No shaping or Lead Skill is required.
+Follow the same steps for direct and delegated work. No shaping or Lead
+Skill is required.
 
 ## Confirm scope and authority
 
