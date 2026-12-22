@@ -3,6 +3,7 @@
 - [Which Skill fits my task?](README.md#which-skill-fits-the-task)
 - [How do I shape a GitHub Issue and assess readiness?](skills/devcanon-shape/SKILL.md)
 - [How do I deliver one Issue directly or by delegation?](skills/devcanon-issue/SKILL.md)
+- [How do I coordinate work across dependent Issues?](skills/devcanon-lead/SKILL.md)
 - [What does my project control, and what if it already pins a revision?](docs/adoption.md)
 - [How will we judge the pilot?](README.md#what-would-make-the-pilot-successful)
 - [Where should an agent start?](AGENTS.md)

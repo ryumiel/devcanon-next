@@ -2,8 +2,7 @@
 
 DevCanon-next aims to help people and agents take work from an idea to a
 reviewed change using three lightweight Skills and OpenChamber's native
-sessions and delegation. This revision includes source for shaping and delivering
-one Issue.
+sessions and delegation. This revision includes source for all three Skills.
 User-level setup and runtime verification are still planned.
 
 ## Why
@@ -24,8 +23,9 @@ does not prove the Skill loaded. Load only the guidance needed for the task.
 - [`$devcanon-issue`](skills/devcanon-issue/SKILL.md): Deliver one agreed Issue
   with verification and independent review. A delegated implementer must
   explicitly load the Skill in its own session.
-- `$devcanon-lead` (planned): Coordinate owners, dependencies and results across
-  Issues. Delegate each delivery to the single-Issue role.
+- [`$devcanon-lead`](skills/devcanon-lead/SKILL.md): Coordinate owners,
+  dependencies and results across Issues. Delegate each delivery to the
+  single-Issue role.
 
 Working in another repository? Start with [what your project controls](docs/adoption.md).
 Changing DevCanon-next? Use the [repository map](MAP.md#working-on-devcanon-next)
