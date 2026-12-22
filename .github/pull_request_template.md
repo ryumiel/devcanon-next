@@ -16,20 +16,8 @@
 
 ## Verification
 
-<!-- Before opening, obtain a PASS on the exact head SHA from a reviewer who
-did not implement the change. In this initial body, give the reviewer, SHA,
-verdict, and a brief resolution of any relevant findings.
-For each criterion, give only the necessary reproduction steps, result and
-limits. Use original CI and Connector records without duplicating them.
-If the head changes, obtain a new independent PASS on the final SHA.
-Merge only after independent review, Codex Connector Review, and CI pass on
-that SHA and all blocking findings are resolved.
-Once checks and independent review are complete, findings addressed and
-results and limits summarized here, discard temporary verification logs and
-detailed independent review materials created for this task by default.
-Keep only what the user or project explicitly requires. Make no separate
-copies. Existing permissions and safeguards apply.
-Exclude GitHub originals, sessions, user materials and existing backups. -->
+<!-- Summarize what you checked, what you found and any relevant limits.
+Leave independent review metadata out of the PR description. -->
 
 ## Related Issues
 

@@ -32,10 +32,11 @@ under it. Template comments are prompts; remove them as you write.
 - **Changes:** Identify the parts to inspect and the choices that matter.
 - **Impact:** Name affected readers or systems, compatibility, risks, and
   what remains unchanged.
-- **Verification:** Connect each criterion to a repeatable check, observed
-  result, and [limits of the evidence](development-standard.md#show-what-the-evidence-supports).
-  In the initial body, name the independent reviewer, give the reviewed SHA
-  and verdict, and briefly explain how any relevant findings were handled.
+- **Verification:** Summarize the checks that matter to reviewers, what they
+  showed, and any [limits of the evidence](development-standard.md#show-what-the-evidence-supports).
+  Group related checks. Include reproduction steps when useful. Keep independent
+  review metadata out of the PR description, including reviewer identity, model,
+  reviewed SHA, verdict, and session or message IDs.
 - **Related Issues:** Put one local issue reference per line. Use `Closes #123`
   when merging should close the issue, or `Refs #123` to keep it open. Use
   positive decimal numbers without leading zeros. Put explanations in **Why**.
@@ -57,7 +58,7 @@ copies. Exclude GitHub originals, sessions, user materials, and existing backups
 
 This historical example summarizes [PR #2](https://github.com/ryumiel/devcanon-next/pull/2)
 and the setup it described at the time. For current project requirements,
-see [project ownership](../adoption.md). Use your own revision and results.
+see [project ownership](../adoption.md). Use your own results.
 
 Title: `docs(adoption): explain how to verify a pinned standards revision`
 
@@ -80,16 +81,9 @@ The shared rules stay unchanged. Each new consumer clone needs local setup.
 
 ## Verification
 
-Independent document reviewer: PASS on `ab33b9b3fa01a87769c00921b19f81eeed62cea3`
-for AC1–6. No open blockers.
-
-- AC1–2: Follow the map and read the pinned files in both worktrees. The
-  contents matched despite local edits.
-- AC3–4: Register the missing location again, then change and revert the pin
-  in a test clone. Access recovered and the original files returned. The
-  upgrade was simulated; permission denial was untested.
-- AC5–6: Trace the export example and resume from the issue and PR. A fresh
-  reader identified the agreed scope and limits without session history.
+- Both worktrees returned identical pinned files despite local edits.
+- Re-registering the missing location restored access. Rolling back a
+  simulated upgrade restored the original files. Permission denial was untested.
 
 [CI](https://github.com/ryumiel/devcanon-next/actions/runs/50807204163) ·
 [Connector review](https://github.com/ryumiel/devcanon-next/pull/2#issuecomment-7913267567)

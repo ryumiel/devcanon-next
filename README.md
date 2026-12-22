@@ -54,7 +54,8 @@ a contributor who did not participate can:
 
 - Find the authoritative contract and explain the agreed scope, including any
   changes made during implementation.
-- Trace each acceptance criterion to a check, explain what it showed, and
-  identify what remains unverified.
-- Identify the independent reviewer, the revision reviewed, and how any findings
-  were handled.
+- Explain what the checks showed and identify remaining risks and limits.
+
+The implementer can trace each criterion to evidence and confirm who reviewed
+the final revision, the verdict, and how findings were handled using the
+session or handoff.
