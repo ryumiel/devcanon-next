@@ -1,7 +1,7 @@
 # Repository map
 
 - [Which Skill fits my task?](README.md#which-skill-fits-the-task)
-- [Do my OpenCode user Skill links point to this checkout?](README.md#inspect-user-skill-links)
+- [How do I inspect, install or remove links to this checkout?](README.md#inspect-user-skill-links)
 - [How do I install, verify, update, restore or remove the Skills for my user?](docs/adoption.md#install-for-one-user)
 - [How do I shape a GitHub Issue and assess readiness?](skills/devcanon-shape/SKILL.md)
 - [How do I deliver one Issue directly or by delegation?](skills/devcanon-issue/SKILL.md)
@@ -31,9 +31,8 @@ DevCanon-next uses selected practices from the Agent-Friendly Documentation
 Standard (AFDS) v3 for navigation, source ownership, and verification. This
 repository does not meet the full AFDS v3 baseline.
 
-- The [CLI](src/cli.ts) owns one read-only command. Its [path and link checks](src/skills.ts)
-  are local to that command. Add `docs/arch/` when multiple commands or
-  components share decisions about filesystem access or ownership.
+- [Skill link rules](docs/arch/skill-links.md) explain which paths the
+  [CLI](src/cli.ts) can change and how its commands recognize a direct link.
 - `contracts/` is absent because this repository owns no machine-readable
   contracts. Revisit it if DevCanon-next defines a schema or interface for
   other components to consume.
