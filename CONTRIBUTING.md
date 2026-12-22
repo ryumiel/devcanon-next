@@ -32,7 +32,7 @@ properties. Exercise new code with Node as well as the type checker.
 
 Run `node --test src/cli.test.ts` for the [CLI](README.md#inspect-user-skill-links).
 Keep tests isolated in temporary homes and configuration directories.
-The CLI uses Node's `parseArgs` for one command and one flag. A library
+The CLI uses Node's `parseArgs` for three commands and two flags. A library
 such as Commander could generate help and dispatch subcommands, but adds
 a runtime dependency for little reduction in code at this size.
 

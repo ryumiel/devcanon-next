@@ -1,4 +1,5 @@
 import { parseArgs } from 'node:util';
+import { manageLinks } from './links.ts';
 import { inspect, skillPaths } from './skills.ts';
 
 function report(label: string, path: string, expectedDirectory?: string) {
@@ -10,17 +11,33 @@ function report(label: string, path: string, expectedDirectory?: string) {
 
 function main() {
   const { values, positionals } = parseArgs({
-    options: { help: { type: 'boolean' } },
+    options: { help: { type: 'boolean' }, 'dry-run': { type: 'boolean' } },
     allowPositionals: true,
   });
   const [command, extra] = positionals;
-  if (command !== undefined && command !== 'status') {
+  if (command !== undefined && command !== 'status' && command !== 'install' && command !== 'uninstall') {
     throw new Error(`Unknown command: "${command}"`);
   }
   if (extra !== undefined) throw new Error(`Unexpected argument: "${extra}"`);
+  if (command === 'install' || command === 'uninstall') {
+    if (values.help) {
+      console.log(`Usage: pnpm devcanon ${command} [--dry-run] [--help]
+
+${command === 'install' ? 'Create' : 'Remove'} direct directory symlinks for this checkout's three OpenCode user Skills.
+There is no manifest. Uninstall also removes matching manually created symlinks.
+Keep other writers stopped. Windows EPERM may indicate missing symlink privileges.
+  --dry-run  Show the plan and conflicts without changing files or directories.`);
+    } else {
+      manageLinks(command, !!values['dry-run']);
+    }
+    return;
+  }
+  if (values['dry-run']) throw new Error('--dry-run requires install or uninstall');
   if (!command) {
     console.log(`Usage: pnpm devcanon [--help]
        pnpm devcanon status [--help]
+       pnpm devcanon install [--dry-run] [--help]
+       pnpm devcanon uninstall [--dry-run] [--help]
 
   status  Inspect user-level OpenCode Skill links (read-only).
   --help  Show help.`);

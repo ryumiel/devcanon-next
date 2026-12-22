@@ -45,6 +45,13 @@ ordinary directories. Status does not verify their contents, Skill discovery
 or loading. It stops at linked parents and reports inspection errors with a
 nonzero exit.
 
+To link the working checkout instead of installing fixed copies, preview
+`pnpm devcanon install --dry-run` or `pnpm devcanon uninstall --dry-run`.
+Omit `--dry-run` to apply the plan with no concurrent writers. Changes in
+this checkout become visible through the links. Uninstall removes matching
+manual symlinks too. See the [link rules](docs/arch/skill-links.md) for
+conflicts, Windows requirements and recovery.
+
 ## Non-goals
 
 DevCanon-next provides no scheduler, session manager, or workflow engine.
