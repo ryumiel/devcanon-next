@@ -1,6 +1,7 @@
 # Repository map
 
 - [Which Skill fits my task?](README.md#which-skill-fits-the-task)
+- [How do I install, verify, update, restore or remove the Skills for my user?](docs/adoption.md#install-for-one-user)
 - [How do I shape a GitHub Issue and assess readiness?](skills/devcanon-shape/SKILL.md)
 - [How do I deliver one Issue directly or by delegation?](skills/devcanon-issue/SKILL.md)
 - [How do I coordinate work across dependent Issues?](skills/devcanon-lead/SKILL.md)
