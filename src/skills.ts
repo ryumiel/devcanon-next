@@ -1,12 +1,16 @@
 import { lstatSync, readlinkSync, realpathSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { dirname, isAbsolute, join, resolve } from 'node:path';
+import { dirname, isAbsolute, join, parse, resolve, sep } from 'node:path';
 
 const ids = ['devcanon-shape', 'devcanon-issue', 'devcanon-lead'] as const;
+const separator = sep === '\\' ? /[\\/]/ : /\//;
 
 export function skillPaths() {
   const config = process.env.XDG_CONFIG_HOME || join(homedir(), '.config');
   if (!isAbsolute(config)) throw new Error('XDG_CONFIG_HOME must be absolute');
+  if (config.split(separator).includes('..')) {
+    throw new Error('XDG_CONFIG_HOME must not contain ".." components');
+  }
   return ids.map(id => ({
     id,
     source: resolve(import.meta.dirname, '../skills', id),
@@ -45,6 +49,19 @@ type Inspection = {
   detail?: string;
 };
 
+// Walk the unnormalized target: even "alias/.." can traverse another link
+// while resolving to the same directory as a direct link.
+function directDirectory(path: string, target: string) {
+  const { root } = parse(target);
+  let current = root || dirname(path);
+  for (const part of target.slice(root.length).split(separator)) {
+    if (!part || part === '.') continue;
+    current = join(current, part);
+    if (!lstatSync(current).isDirectory()) return false;
+  }
+  return true;
+}
+
 export function inspect(path: string, expectedDirectory?: string): Inspection {
   try {
     const problem = parentProblem(path);
@@ -63,10 +80,9 @@ export function inspect(path: string, expectedDirectory?: string): Inspection {
       if (missing(error)) return { kind: 'dangling link', detail: target };
       throw error;
     }
-    // Check the direct spelling as well as the filesystem destination:
-    // aliases can lead to the same directory, and links before ".." can redirect it.
     const matches = expectedDirectory && followed.isDirectory()
       && resolve(dirname(path), target) === expectedDirectory
+      && directDirectory(path, target)
       && realpathSync.native(path) === realpathSync.native(expectedDirectory);
     return { kind: matches ? 'matching link' : 'other link', detail: target };
   } catch (error) {

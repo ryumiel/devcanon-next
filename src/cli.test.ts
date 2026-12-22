@@ -60,6 +60,32 @@ test('status uses the checkout and the default config directory without creating
   assert.deepEqual(readdirSync(home), []);
 });
 
+test('configuration paths cannot hide linked parents behind ".."', t => {
+  const { home, run } = fixture(t);
+  const alias = join(home, 'alias');
+  symlinkSync(home, alias, linkType);
+  const result = run(['status'], `${alias}/../config`);
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /XDG_CONFIG_HOME.*\.\./);
+  assert.doesNotMatch(result.stdout, /Destination:/);
+  assert.ok(lstatSync(alias).isSymbolicLink());
+});
+
+test('a link before ".." makes the target indirect even if it resolves correctly', {
+  skip: process.platform === 'win32' && 'Windows normalizes .. before traversing links',
+}, t => {
+  const { root, paths } = fixture(t);
+  mkdirSync(root, { recursive: true });
+  const source = join(root, 'source');
+  mkdirSync(source);
+  symlinkSync(source, join(root, 'alias'));
+  symlinkSync('alias/../source', paths[0]);
+  assert.equal(realpathSync.native(paths[0]), source);
+  assert.equal(inspect(paths[0], source).kind, 'other link');
+  symlinkSync('source/../source', paths[1]);
+  assert.equal(inspect(paths[1], source).kind, 'matching link');
+});
+
 test('status distinguishes direct, wrong-ID and dangling links and retains them', t => {
   const { root, paths, run } = fixture(t);
   mkdirSync(root, { recursive: true });
