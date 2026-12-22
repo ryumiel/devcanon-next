@@ -4,14 +4,31 @@ Follow the [local workflow](WORKFLOW.md) when changing this repository.
 
 ## Verification
 
-From the repository root, run `node scripts/check.mjs` with Node.js and Git
-on `PATH`. No package installation is needed. [GitHub Actions](.github/workflows/checks.yml)
-runs the same [checks](scripts/check.mjs) on pushes and pull requests using
-Node.js 24 on Ubuntu. The command checks JavaScript syntax under `scripts/`
-with `node --check`, validates the working tree's Markdown, and runs
-`node --test`. The local hooks each run a narrower check described below.
+Use Node.js 24 or later, Git and the pnpm version pinned in
+[package.json](package.json). From the repository root, install the locked
+development dependencies, list the available commands and run the full suite:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm run
+pnpm check
+```
+
+[GitHub Actions](.github/workflows/checks.yml) uses the same frozen install
+and `pnpm check` on pushes and pull requests with Node.js 24 on Ubuntu.
+The suite runs `pnpm typecheck` and then [the JavaScript runner](scripts/check.mjs),
+which checks JavaScript syntax under `scripts/` with `node --check`, validates
+the working tree's Markdown and runs `node --test`. Use `pnpm test` for
+the tests alone. The local hooks each run a narrower check described below.
 On pull requests, Actions also checks the event's title and body. See
 [how to check a draft locally](docs/guidelines/pr-guideline.md#check-a-draft).
+
+`pnpm typecheck` runs `tsc --noEmit` on the JavaScript runner and TypeScript
+sources selected by [tsconfig.json](tsconfig.json). Node runs `.ts` files
+directly and ignores compiler settings. Use explicit extensions in relative
+imports (including `.ts`), `import type` for types and syntax Node can erase.
+Avoid features that require code generation, such as enums and parameter
+properties. Exercise new code with Node as well as the type checker.
 
 For documentation alone, run `node scripts/check-docs.mjs`.
 The [checker](scripts/check-docs.mjs) uses only built-in modules. It scans
