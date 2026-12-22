@@ -3,7 +3,7 @@
 Use the [development standard](docs/guidelines/development-standard.md)
 from shaping the issue through independent review. OpenChamber handles execution.
 
-1. Identify who the change affects. For the planned Skills, check the
+1. Identify who the change affects. For Skill changes, check the
    [role descriptions](README.md#which-skill-fits-the-task) and respect
    [each project's authority](docs/adoption.md). For our own maintenance
    rules, use the [repository map](MAP.md#working-on-devcanon-next).
