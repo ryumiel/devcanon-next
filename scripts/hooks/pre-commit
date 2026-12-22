@@ -1,2 +1,2 @@
 #!/bin/sh
-exec node scripts/check-docs.mjs --staged
+exec node scripts/check-docs.ts --staged

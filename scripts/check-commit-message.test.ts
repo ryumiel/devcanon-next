@@ -32,7 +32,7 @@ test("commit-msg validates messages through Git without making a commit", (t) =>
     ["docs: update\nmissing separator", 1],
     [limit + "x", 1],
     ["docs: update\n\n" + "x".repeat(81), 1],
-  ]) {
+  ] as const) {
     writeFileSync(file, message);
     const result = spawnSync("git", [
       "-c", "core.hooksPath=scripts/hooks", "hook", "run", "commit-msg", "--", file,

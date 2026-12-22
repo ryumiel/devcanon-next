@@ -2,7 +2,7 @@ const required = ['Summary', 'Why', 'Changes', 'Impact', 'Verification', 'Relate
 const titlePattern = /^(?:feat|fix|refactor|perf|style|test|docs|build|ops|chore)(?:\([a-z0-9][a-z0-9-]*\))?: (\S.*)$/;
 const issue = /^(?:Closes|Refs) #[1-9]\d*$/;
 
-function hasText(line) {
+function hasText(line: string) {
   if (/^\s*\[[^\]]+\]:\s*\S/.test(line)) return false;
   const text = line
     .replace(/&(?:nbsp|ensp|emsp|thinsp|Tab|NewLine|ZeroWidthSpace|#\d+|#x[\da-f]+);/gi, ' ')
@@ -19,7 +19,7 @@ function hasText(line) {
 
 // Recognize top-level template lines only. Keep examples and hidden prompts
 // out of both the heading list and the evidence for a filled section.
-function* visibleLines(body) {
+function* visibleLines(body: string) {
   let fence;
   let comment = false;
   for (const line of body.split(/\r\n?|\n/)) {
@@ -64,7 +64,7 @@ function* visibleLines(body) {
   }
 }
 
-export function validate(pr) {
+export function validate(pr: { title?: unknown; body?: unknown } | null | undefined) {
   const errors = [];
   const title = typeof pr?.title === 'string' ? pr.title : '';
   const summary = titlePattern.exec(title)?.[1];
@@ -73,13 +73,13 @@ export function validate(pr) {
   }
   if (title.length > 80) errors.push('Keep the title at 80 characters or fewer.');
 
-  const sections = new Map();
-  let current;
+  const sections = new Map<string, string[]>();
+  let current: string[] | undefined;
   for (const line of visibleLines(typeof pr?.body === 'string' ? pr.body : '')) {
     if (/^ {0,3}#{1,6}(?:\s|$)/.test(line)) {
       current = undefined;
       const name = /^## (.+)$/.exec(line)?.[1];
-      if (!required.includes(name)) continue;
+      if (!name || !required.includes(name)) continue;
       if (sections.has(name)) errors.push(`Duplicate heading: ## ${name}`);
       current = [];
       sections.set(name, current);

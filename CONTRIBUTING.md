@@ -15,15 +15,14 @@ pnpm check
 
 [GitHub Actions](.github/workflows/checks.yml) uses the same frozen install
 and `pnpm check` on pushes and pull requests with Node.js 24 on Ubuntu.
-The suite runs `pnpm typecheck` and then [the JavaScript runner](scripts/check.mjs),
-which checks JavaScript syntax under `scripts/` with `node --check`, validates
-the working tree's Markdown and runs `node --test`. Use `pnpm test` for
+The suite runs `pnpm typecheck` and then [the test runner](scripts/check.ts),
+which validates the working tree's Markdown and runs `node --test`. Use `pnpm test` for
 the tests alone. The local hooks each run a narrower check described below.
 On pull requests, Actions also checks the event's title and body. See
 [how to check a draft locally](docs/guidelines/pr-guideline.md#check-a-draft).
 
-`pnpm typecheck` runs `tsc --noEmit` on the JavaScript runner and TypeScript
-sources selected by [tsconfig.json](tsconfig.json). Node runs `.ts` files
+`pnpm typecheck` runs `tsc --noEmit` on the CLI, scripts and tests
+selected by [tsconfig.json](tsconfig.json). Node runs `.ts` files
 directly and ignores compiler settings. Use explicit extensions in relative
 imports (including `.ts`), `import type` for types and syntax Node can erase.
 Avoid features that require code generation, such as enums and parameter
@@ -35,11 +34,11 @@ The CLI uses Node's `parseArgs` for three commands and two flags. A library
 such as Commander could generate help and dispatch subcommands, but adds
 a runtime dependency for little reduction in code at this size.
 
-For documentation alone, run `node scripts/check-docs.mjs`.
-The [checker](scripts/check-docs.mjs) uses only built-in modules. It scans
+For documentation alone, run `node scripts/check-docs.ts`.
+The [checker](scripts/check-docs.ts) uses only built-in modules. It scans
 all Markdown files on disk, including untracked files, excluding `.git`,
 `node_modules`, and symlinks. After staging, run
-`node scripts/check-docs.mjs --staged` to check the complete Git index.
+`node scripts/check-docs.ts --staged` to check the complete Git index.
 This catches links from unchanged pages to deleted files or renamed headings.
 The check requires at least one Markdown file. Each document must contain
 non-whitespace text, end with a newline, and close its fenced code blocks.
@@ -54,7 +53,7 @@ indented code from a preceding paragraph with a blank line.
 
 The checker skips external URLs, single-line code spans, indented code, and
 fenced blocks, including blocks with one `>` quote marker on each line.
-Run `node --test scripts/check-docs.test.mjs` for examples. Review more
+Run `node --test scripts/check-docs.test.ts` for examples. Review more
 complex Markdown manually, including nested quotes, reference links, HTML
 anchors, complex headings, and destinations with titles or parentheses.
 
@@ -91,8 +90,8 @@ Test the active hooks without making a commit:
   After staging, run `git hook run pre-commit`.
 - [commit-msg](scripts/hooks/commit-msg) checks the [message format](#commit-messages).
   Save a draft in a UTF-8 file and run `git hook run commit-msg -- "path/to/message"`
-  with its actual path. Run `node --test scripts/check-commit-message.test.mjs`
-  for the [acceptance and rejection cases](scripts/check-commit-message.test.mjs).
+  with its actual path. Run `node --test scripts/check-commit-message.test.ts`
+  for the [acceptance and rejection cases](scripts/check-commit-message.test.ts).
 
 ## Commit messages
 
@@ -117,7 +116,7 @@ Read headings from the index so unstaged edits cannot hide broken links.
 - Leave a blank line before any body or footer. Limit each line, including
   the header, to 80 UTF-16 code units.
 
-The [message checker](scripts/check-commit-message.mjs) trims trailing
+The [message checker](scripts/check-commit-message.ts) trims trailing
 whitespace and treats the first nonblank line as the header, even if it
 starts with `#`. After the header it skips lines beginning with `#` and stops
 at Git's standard `#` scissors line. An empty message fails. Headers beginning

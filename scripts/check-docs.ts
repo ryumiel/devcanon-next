@@ -4,13 +4,13 @@ import { posix as path } from 'node:path';
 
 const staged = process.argv[2] === '--staged';
 if (process.argv.length !== (staged ? 3 : 2)) {
-  console.error('Usage: node scripts/check-docs.mjs [--staged]');
+  console.error('Usage: node scripts/check-docs.ts [--staged]');
   process.exit(2);
 }
 
 // Keep the spelling from directory entries or the index even on Windows.
-const files = new Map();
-function walk(dir) {
+const files = new Map<string, () => string>();
+function walk(dir: string) {
   for (const entry of readdirSync(dir || '.', { withFileTypes: true })) {
     if (entry.name === '.git' || entry.name === 'node_modules') continue;
     const name = path.join(dir, entry.name);
@@ -19,7 +19,7 @@ function walk(dir) {
   }
 }
 
-function git(...args) {
+function git(...args: string[]) {
   return execFileSync('git', args, { encoding: 'utf8' });
 }
 
@@ -36,13 +36,13 @@ if (staged) {
   walk('');
 }
 
-const headings = new Map();
+const headings = new Map<string, Set<string>>();
 const links = [];
 for (const [name, read] of files) {
   if (!/\.md$/i.test(name)) continue;
-  const ids = new Set();
+  const ids = new Set<string>();
   headings.set(name, ids);
-  function report(line, reason) {
+  function report(line: number, reason: string) {
     console.error(`${name}:${line}: ${reason}`);
     process.exitCode = 1;
   }
@@ -58,8 +58,8 @@ for (const [name, read] of files) {
       paragraph = false;
       continue;
     }
-    const indent = raw.match(/^ */)[0].length;
-    while (indent < columns.at(-1)) {
+    const indent = raw.match(/^ */)![0].length;
+    while (indent < columns[columns.length - 1]) {
       columns.pop();
       if (fence) report(fence.line, 'unclosed code fence');
       fence = undefined;
@@ -74,7 +74,7 @@ for (const [name, read] of files) {
     let item;
     while ((item = line.match(/^ {0,3}(?:[-+*]|\d{1,9}[.)]) (?: {0,3}(?=\S))?/))) {
       paragraph = false;
-      columns.push(columns.at(-1) + item[0].length);
+      columns.push(columns[columns.length - 1] + item[0].length);
       line = line.slice(item[0].length);
     }
     // Backtick fence info strings cannot contain another backtick.
@@ -106,7 +106,7 @@ for (const [name, read] of files) {
   if (fence) report(fence.line, 'unclosed code fence');
 }
 
-function check(name, href) {
+function check(name: string, href: string) {
   if (/^[a-z][a-z\d+.-]*:/i.test(href) && !/^[a-z]:/i.test(href)) return;
   const hash = href.indexOf('#');
   const raw = hash < 0 ? href : href.slice(0, hash);
