@@ -1,8 +1,9 @@
 # DevCanon-next
 
-DevCanon-next publishes two standards that projects can adopt. We use the
-same standards to develop DevCanon-next. Start with the [repository map](MAP.md)
-to find guidance for a specific task.
+DevCanon-next aims to help people and agents take work from an idea to a
+reviewed change using three lightweight Skills and OpenChamber's native
+sessions and delegation. The Skills and user-level setup are planned.
+This revision provides documentation only for these roles.
 
 ## Why
 
@@ -10,15 +11,21 @@ When work moves between people and agents, a new contributor should be able to
 find the agreed behavior, see what changed, and tell which claims the evidence
 supports without reconstructing a session.
 
-## Scope
+## Which Skill fits the task?
 
-- The [development standard](docs/guidelines/development-standard.md) covers
-  shaping work, implementing issues, verifying outcomes, and reviewing changes.
-- The [documentation standard](docs/guidelines/documentation-standard.md) covers
-  how readers find authoritative guidance and how authors keep it current.
+The design calls for explicit invocation. Load only the guidance needed
+for the selected role and task.
 
-Product repositories own their contracts and verification methods.
-OpenChamber owns execution and runtime.
+- `$devcanon-shape`: Resolve open decisions and draft a GitHub Issue.
+  Publish it when authorized. Shaping ends before implementation.
+- `$devcanon-issue`: Deliver one agreed Issue, including verification and
+  independent review, whether requested directly or delegated.
+- `$devcanon-lead`: Coordinate owners, dependencies and results across
+  Issues. Delegate each delivery to the single-Issue role.
+
+Working in another repository? Start with [what your project controls](docs/adoption.md).
+Changing DevCanon-next? Use the [repository map](MAP.md#working-on-devcanon-next)
+to find our maintenance rules.
 
 ## Non-goals
 

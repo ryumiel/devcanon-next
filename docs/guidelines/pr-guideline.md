@@ -11,9 +11,9 @@ including spaces and punctuation, against the limit of 80 UTF-16 code units.
 Use the [commit types and scope syntax](../../CONTRIBUTING.md#commit-messages).
 Write one space after the colon and describe the outcome in a single line.
 
-- `docs(adoption): explain how to restore a pin` identifies a specific area.
+- `docs(adoption): clarify who chooses project checks` identifies a specific area.
 - `docs: clarify review evidence` works without a scope.
-- Change `Docs(Adoption):explain rollback` to `docs(adoption): explain rollback`
+- Change `Docs(Adoption):explain scope` to `docs(adoption): explain scope`
   to use lowercase names and insert the space.
 - Replace `fix: TODO` with `fix: reject a missing issue number` to name the fix.
 
@@ -55,8 +55,9 @@ copies. Exclude GitHub originals, sessions, user materials, and existing backups
 
 ## Worked example
 
-This example summarizes [PR #2](https://github.com/ryumiel/devcanon-next/pull/2)
-with its final results. Use your own revision and results.
+This historical example summarizes [PR #2](https://github.com/ryumiel/devcanon-next/pull/2)
+and the setup it described at the time. For current project requirements,
+see [project ownership](../adoption.md). Use your own revision and results.
 
 Title: `docs(adoption): explain how to verify a pinned standards revision`
 

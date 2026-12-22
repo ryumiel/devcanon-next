@@ -1,7 +1,10 @@
 # Documentation standard
 
-This standard applies selected practices from the Agent-Friendly Documentation
-Standard (AFDS) v3. A contributor starting without the original conversation
+DevCanon-next applies [selected practices](../../MAP.md#afds-v3-scope) from
+the Agent-Friendly Documentation Standard (AFDS) v3. Other projects choose
+[their own practices](../adoption.md).
+
+A contributor starting without the original conversation
 should be able to find the source that governs a change, explain the constraints
 behind it, and check whether the guidance still holds.
 

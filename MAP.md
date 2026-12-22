@@ -1,21 +1,18 @@
 # Repository map
 
-- [What does DevCanon-next cover?](README.md)
+- [Which planned Skill fits my task?](README.md#which-skill-fits-the-task)
+- [What does my project control, and what if it already pins a revision?](docs/adoption.md)
 - [How will we judge the pilot?](README.md#what-would-make-the-pilot-successful)
 - [Where should an agent start?](AGENTS.md)
 
-## Shared standards
+## Working on DevCanon-next
 
-- [How can another project adopt, verify, and update a pinned revision?](docs/adoption.md)
+- [How do we change DevCanon-next itself?](WORKFLOW.md)
 - [What belongs in an issue, a pull request, or a session?](docs/guidelines/development-standard.md#track-work-in-the-issue)
 - [When should we revisit scope or change acceptance criteria?](docs/guidelines/development-standard.md#shape-the-work-before-implementing-it)
 - [What does a check establish, and what remains unverified?](docs/guidelines/development-standard.md#show-what-the-evidence-supports)
 - [Who independently reviews a changed revision?](docs/guidelines/development-standard.md#review-the-actual-revision-independently)
 - [Where does authoritative guidance belong, and how can readers find it?](docs/guidelines/documentation-standard.md)
-
-## Working on DevCanon-next
-
-- [How do we change DevCanon-next itself?](WORKFLOW.md)
 - [How do I run the same checks as CI?](CONTRIBUTING.md#verification)
 - [How do I title a pull request, write its body, and link evidence?](docs/guidelines/pr-guideline.md)
 - [What should we check and include in commits and pull requests?](CONTRIBUTING.md)
