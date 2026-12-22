@@ -7,6 +7,7 @@
     "node": ">=24.0.0"
   },
   "scripts": {
+    "devcanon": "node src/cli.ts",
     "check": "pnpm run typecheck && node scripts/check.mjs",
     "test": "node --test",
     "typecheck": "tsc --noEmit"

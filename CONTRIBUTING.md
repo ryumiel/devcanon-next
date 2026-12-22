@@ -30,6 +30,12 @@ imports (including `.ts`), `import type` for types and syntax Node can erase.
 Avoid features that require code generation, such as enums and parameter
 properties. Exercise new code with Node as well as the type checker.
 
+Run `node --test src/cli.test.ts` for the [CLI](README.md#inspect-user-skill-links).
+Keep tests isolated in temporary homes and configuration directories.
+The CLI uses Node's `parseArgs` for one command and one flag. A library
+such as Commander could generate help and dispatch subcommands, but adds
+a runtime dependency for little reduction in code at this size.
+
 For documentation alone, run `node scripts/check-docs.mjs`.
 The [checker](scripts/check-docs.mjs) uses only built-in modules. It scans
 all Markdown files on disk, including untracked files, excluding `.git`,

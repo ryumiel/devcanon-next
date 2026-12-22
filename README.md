@@ -31,6 +31,18 @@ Working in another repository? Start with [what your project controls](docs/adop
 Changing DevCanon-next? Use the [repository map](MAP.md#working-on-devcanon-next)
 to find our maintenance rules.
 
+## Inspect user Skill links
+
+From this checkout with [Node.js and pnpm](CONTRIBUTING.md#verification),
+run `pnpm devcanon` for help or `pnpm devcanon status` for a read-only
+comparison. It shows each source directory and the corresponding entry in
+`~/.config/opencode/skills` (under `XDG_CONFIG_HOME` when set to an absolute
+path). A matching link points directly to that Skill directory in this checkout.
+The [manual installation](docs/adoption.md#install-for-one-user) produces
+ordinary directories. Status does not verify their contents, Skill discovery
+or loading. It stops at linked parents and reports inspection errors with a
+nonzero exit.
+
 ## Non-goals
 
 DevCanon-next provides no scheduler, session manager, or workflow engine.
