@@ -74,3 +74,7 @@ off remaining limits. After completion, use native cleanup only for resources
 you own and may release. Check for active use, pending work, retention needs
 and risk to commits, local changes, untracked or ignored files and submodules.
 Preserve shared and user resources. If unsure, leave them and report why.
+
+Once these checks pass, use OpenChamber's `session.archive` for each completed
+session you created with `ownWork`. Verify or clean up the worktree separately
+only if archiving fails or you notice a problem.
