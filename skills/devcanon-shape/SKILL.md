@@ -7,7 +7,7 @@ metadata:
 
 # Shape a GitHub Issue
 
-Use only when the user explicitly requests the `$devcanon-shape` role.
+Use only when the user explicitly invokes this Skill.
 Do not load delivery or Lead procedures or start implementation.
 
 ## Agree on the outcome
@@ -24,11 +24,12 @@ Do not load delivery or Lead procedures or start implementation.
 3. Split work when outcomes can be accepted independently. Agree on the
    boundaries and identify what each part needs from the others.
 
-Prefer native OpenChamber tools and session context. If files are essential,
-use a new task-specific directory under the target project's `.ephemeral`
-only after verifying permission, ownership, safe containment and Git ignore
-coverage. Otherwise stay in session. Keep secrets and private materials out
-of scratch files and shared output.
+Prefer native OpenChamber tools and session context. When useful, keep
+temporary files in the target project's `.ephemeral` after confirming
+permission, safe containment and Git ignore coverage. In a shared tree,
+separate files by owner. Keep secrets and private materials out of scratch
+files and shared output. After any needed handoff, remove only your own
+temporary files when safe and authorized.
 
 ## Write and assess each draft
 

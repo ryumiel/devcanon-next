@@ -13,10 +13,10 @@ supports without reconstructing a session.
 
 ## Which Skill fits the task?
 
-The `$` names below label roles. For a registered Skill,
-[OpenCode V2](https://opencode.ai/docs/skills#loading) documents explicit
-prompt mentions such as `@devcanon-shape`. Load only the guidance needed
-for the requested role and task.
+If the shaping Skill is installed, type `$` in the OpenChamber composer
+and select `$devcanon-shape` from the suggestions. OpenChamber attaches
+the registered Skill ID to the prompt. Sending the name as text alone
+does not prove the Skill loaded. Load only the guidance needed for the task.
 
 - [`$devcanon-shape`](skills/devcanon-shape/SKILL.md): Resolve open decisions and draft a GitHub Issue.
   Publish it when authorized. Shaping ends before implementation.
