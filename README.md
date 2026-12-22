@@ -2,8 +2,8 @@
 
 DevCanon-next aims to help people and agents take work from an idea to a
 reviewed change using three lightweight Skills and OpenChamber's native
-sessions and delegation. The Skills and user-level setup are planned.
-This revision provides documentation only for these roles.
+sessions and delegation. This revision includes the shaping Skill source.
+User-level setup and runtime verification are still planned.
 
 ## Why
 
@@ -13,14 +13,16 @@ supports without reconstructing a session.
 
 ## Which Skill fits the task?
 
-The design calls for explicit invocation. Load only the guidance needed
-for the selected role and task.
+The `$` names below label roles. For a registered Skill,
+[OpenCode V2](https://opencode.ai/docs/skills#loading) documents explicit
+prompt mentions such as `@devcanon-shape`. Load only the guidance needed
+for the requested role and task.
 
-- `$devcanon-shape`: Resolve open decisions and draft a GitHub Issue.
+- [`$devcanon-shape`](skills/devcanon-shape/SKILL.md): Resolve open decisions and draft a GitHub Issue.
   Publish it when authorized. Shaping ends before implementation.
-- `$devcanon-issue`: Deliver one agreed Issue, including verification and
+- `$devcanon-issue` (planned): Deliver one agreed Issue, including verification and
   independent review, whether requested directly or delegated.
-- `$devcanon-lead`: Coordinate owners, dependencies and results across
+- `$devcanon-lead` (planned): Coordinate owners, dependencies and results across
   Issues. Delegate each delivery to the single-Issue role.
 
 Working in another repository? Start with [what your project controls](docs/adoption.md).
