@@ -130,6 +130,19 @@ loss and what can be recovered. If any required check remains incomplete,
 anything needs protection, or material uncertainty about safety remains,
 leave the affected resource in place and report why.
 
+After handoff and confirmed merge and issue closure, the creator of a task
+branch handles its cleanup. The delegator checks the outcome. In a checkout
+the task controls, return to the default branch and fast-forward it when
+safe. Before cleanup can delete the branch, verify that the updated merge
+target contains its current tip. A merged PR alone cannot account for later
+local commits. Release any dedicated worktree under the safeguards above.
+If the local branch remains, recheck its tip and confirm no session or
+worktree uses it. Delete only that task branch with
+`git branch -d`. Preserve protected, shared, active, unmerged or uncertain
+branches and report the reason, including any refusal by Git. Never force
+deletion. Follow repository policy for remote deletion and remove only the
+task's remote-tracking ref after confirming the remote branch is gone.
+
 The delegator is responsible for work and review sessions it created directly.
 After accepting the results and summarizing the necessary outcomes and limits,
 archive those sessions by default if the safeguards above hold and no
