@@ -82,6 +82,17 @@ you own and may release. Check for active use, pending work, retention needs
 and risk to commits, local changes, untracked or ignored files and submodules.
 Preserve shared and user resources. If unsure, leave them and report why.
 
+After handoff, check the implementer's branch cleanup outcome. For a task
+branch you created, confirm the merge and required closure. In a checkout
+you control, return to the default branch and fast-forward it if safe.
+Before any operation that can delete the branch, verify that its current
+tip is an ancestor of the updated merge target. Keep and report protected, shared,
+active, unmerged or uncertain branches and any deletion refusal. Remove only
+the task's remote-tracking ref once its remote branch is confirmed gone.
+Follow project policy for remote deletion.
+
 Once these checks pass, use OpenChamber's `session.archive` for each completed
 session you created with `ownWork`. Verify or clean up the worktree separately
-only if archiving fails or you notice a problem.
+only if archiving fails or you notice a problem. If your task branch remains,
+recheck its tip and confirm no session or worktree uses it before deleting
+it locally without force.

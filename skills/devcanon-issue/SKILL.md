@@ -106,3 +106,18 @@ no active use or pending work and no risk to commits, local changes, untracked
 or ignored files or submodule data. Use native cleanup for your own resources
 only. Preserve user materials and shared resources. If safety is uncertain,
 leave the resource in place and report why.
+
+After handoff, confirm the merge and any required Issue closure. Report
+branch and worktree ownership to the delegator, if any. Clean up only the
+local branch you created for this task, within project permissions:
+
+- In a checkout you control, return to the default branch and fast-forward
+  it if safe. Leave resources created by the delegator for them to release.
+- Before any cleanup that can delete the branch, verify its current tip
+  is an ancestor of the updated merge target. Keep and report protected,
+  shared, active, unmerged or uncertain branches and any deletion refusal.
+- Release a dedicated worktree you own through native cleanup. If your
+  branch remains, recheck its tip and confirm no session or worktree uses
+  it before deleting it locally without force.
+- Remove only the task's remote-tracking ref after confirming its remote
+  branch is gone. Remote branch deletion follows project policy.
